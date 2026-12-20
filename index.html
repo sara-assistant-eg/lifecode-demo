@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<title>لايف كود · ملف طوارئ (نموذج تجريبي)</title>
+<style>
+:root{
+--bg:#fff;--border:#dfe3e6;--text:#12161b;--muted:#55606b;
+--accent:#0a5f52;--on-accent:#fff;--danger:#a3231b;--danger-bg:#fdecea;--danger-text:#8a1c15;
+--warning:#7a4b00;--warning-bg:#fff4e0
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-size:17px;line-height:1.55;
+font-family:"IBM Plex Sans Arabic","Noto Naskh Arabic","Geeza Pro","Segoe UI",system-ui,sans-serif;
+padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+.sample{background:var(--warning-bg);color:var(--warning);font-size:13px;line-height:1.4;
+text-align:center;padding:6px 12px;border-bottom:1px solid #efd9b4;font-weight:600}
+main{max-width:34rem;margin:0 auto;padding:16px}
+h1{font-size:26px;line-height:1.25;margin:0}
+h1 .age{font-weight:400}
+.updated{color:var(--muted);font-size:13px;margin:4px 0 0}
+section{margin:14px 0 0}
+h2{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 2px}
+p{margin:0}
+.big{font-size:20px;font-weight:700}
+.allergy{border:2px solid var(--danger);background:var(--danger-bg);color:var(--danger-text);
+border-radius:10px;padding:10px 12px}
+.allergy h2{color:var(--danger-text)}
+.contacts{list-style:none;margin:6px 0 0;padding:0}
+.contacts li{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;padding:7px 0;border-top:1px solid var(--border)}
+.contacts li:first-child{border-top:0}
+.rel{color:var(--muted);font-size:13px}
+.num{color:var(--accent);font-weight:600;text-decoration:none;font-variant-numeric:tabular-nums}
+.trust{margin-top:16px;color:var(--muted);font-size:13px;border-top:1px solid var(--border);padding-top:10px}
+.bar{position:fixed;inset-inline:0;bottom:0;display:flex;gap:8px;
+padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--border)}
+.call{flex:1;display:flex;align-items:center;justify-content:center;min-height:56px;background:var(--accent);
+color:var(--on-accent);font-size:19px;font-weight:700;text-decoration:none;border-radius:12px}
+.amb{display:flex;align-items:center;justify-content:center;min-height:56px;padding:0 16px;
+border:2px solid var(--accent);color:var(--accent);font-weight:700;text-decoration:none;border-radius:12px}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media print{
+.bar{display:none}
+body{padding:0;font-size:12pt;line-height:1.4}
+main{max-width:none;padding:0}
+.sample{background:none;color:#000;border-bottom:1px solid #000}
+.allergy{background:none;color:#000;border-color:#000}
+.allergy h2,.updated,.rel,.trust{color:#000}
+.num{color:#000}
+@page{margin:12mm}
+}
+</style>
+</head>
+<body>
+<p class="sample">نموذج تجريبي · البيانات وهمية وليست لشخص حقيقي</p>
+<main>
+<header>
+<h1>أحمد محمود <span class="age">· 34 سنة</span></h1>
+<p class="updated">آخر تحديث للملف: 20 ديسمبر 2026</p>
+</header>
+
+<section class="allergy">
+<h2>الحساسية الدوائية</h2>
+<p class="big">بنسلين — طفح جلدي شديد</p>
+</section>
+
+<section>
+<h2>مميعات الدم</h2>
+<p>أسبرين 81 مجم يوميًا</p>
+</section>
+
+<section>
+<h2>الأمراض المزمنة والأجهزة المزروعة</h2>
+<p>سكري من النوع الثاني منذ 2019 · منظم ضربات القلب منذ 2022</p>
+</section>
+
+<section>
+<h2>الأدوية الحالية</h2>
+<p>ميتفورمين 850 مجم مرتين يوميًا · وارفارين 5 مجم مساءً</p>
+</section>
+
+<section>
+<h2>فصيلة الدم</h2>
+<p>تُحدَّد في المستشفى</p>
+</section>
+
+<section>
+<h2>جهات الاتصال</h2>
+<ul class="contacts">
+<li><span class="rel">زوجة</span> <span>منى محمود</span> <a class="num" href="tel:+201000000001" dir="ltr">0100 000 0001</a></li>
+<li><span class="rel">أخ</span> <span>خالد محمود</span> <a class="num" href="tel:+201000000002" dir="ltr">0100 000 0002</a></li>
+</ul>
+</section>
+
+<p class="trust">البيانات كما أدخلها صاحبها بتاريخ 20 ديسمبر 2026 · لا تُغني عن الفحص الطبي</p>
+</main>
+
+<div class="bar">
+<a class="call" href="tel:+201000000001">اتصل بمنى محمود</a>
+<a class="amb" href="tel:123">الإسعاف 123</a>
+</div>
+</body>
+</html>
