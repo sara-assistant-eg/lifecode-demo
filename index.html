@@ -55,8 +55,8 @@ main{max-width:none;padding:0}
 </style>
 </head>
 <body>
-<p class="sample">نموذج تجريبي · البيانات وهمية وليست لشخص حقيقي</p>
-<main>
+<p class="sample" id="sample">نموذج تجريبي · البيانات وهمية وليست لشخص حقيقي</p>
+<main id="view">
 <header>
 <h1>أحمد محمود <span class="age">· 34 سنة</span></h1>
 <p class="updated">آخر تحديث للملف: 20 ديسمبر 2026</p>
@@ -102,5 +102,72 @@ main{max-width:none;padding:0}
 <a class="call" href="tel:+201000000001">اتصل بمنى محمود</a>
 <a class="amb" href="tel:123">الإسعاف 123</a>
 </div>
+<script>
+(function(){
+  var API='https://simxlblffrvyyuepanro.supabase.co';
+  var KEY='sb_publishable_WGaNqce3g8p3pXnscffv9g_2SW9oEuC';
+  var m=location.pathname.match(/\/p\/([A-Za-z0-9]+)/);
+  var tok=m?m[1]:new URLSearchParams(location.search).get('t');
+  if(!tok)return;
+  var view=document.getElementById('view'), sample=document.getElementById('sample');
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+  function section(title,lines,cls){
+    if(!lines.length)return null;
+    var s=el('section',cls||'');s.appendChild(el('h2',null,title));
+    lines.forEach(function(t){s.appendChild(el('p','big'===t.k?'big':null,t.v));});
+    return s;
+  }
+  function neutral(){
+    if(sample)sample.remove();
+    view.innerHTML='';
+    view.appendChild(el('h1',null,'هذا الرمز غير صالح'));
+    view.appendChild(el('p','updated','لا توجد بيانات لهذا الرمز.'));
+  }
+  fetch(API+'/rest/v1/rpc/emergency_read',{method:'POST',
+    headers:{'content-type':'application/json','apikey':KEY,'authorization':'Bearer '+KEY},
+    body:JSON.stringify({p_token:tok})})
+  .then(function(r){return r.json();})
+  .then(function(d){
+    if(!d||!d.ok){neutral();return;}
+    if(sample)sample.remove();
+    view.innerHTML='';
+    var age=d.birth_year?(new Date().getFullYear()-d.birth_year):null;
+    var h=el('h1',null,d.name+(age!=null?' · '+age+' سنة':''));
+    view.appendChild(el('header')).appendChild(h);
+    var up=new Date(d.updated_at);
+    view.appendChild(el('p','updated','آخر تحديث للملف: '+up.toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'})));
+    var al=(d.allergies||[]).map(function(a){return {k:'big',v:a.substance+(a.severity?' — '+a.severity:'')+(a.reaction?' — '+a.reaction:'')};});
+    var s1=section('الحساسية الدوائية',al,'allergy'); if(s1)view.appendChild(s1);
+    var thin=(d.medications||[]).filter(function(x){return x.is_anticoagulant;}).map(function(x){return {v:x.brand_name+(x.dose?' '+x.dose:'')};});
+    var s2=section('مميعات الدم',thin); if(s2)view.appendChild(s2);
+    var cond=(d.conditions||[]).map(function(c){return {v:c.label+(c.since_year?' منذ '+c.since_year:'')};});
+    var s3=section('الأمراض المزمنة والأجهزة المزروعة',cond); if(s3)view.appendChild(s3);
+    var meds=(d.medications||[]).map(function(x){return {v:x.brand_name+(x.dose?' '+x.dose:'')};});
+    var s4=section('الأدوية الحالية',meds); if(s4)view.appendChild(s4);
+    var bt=section('فصيلة الدم',[{v:d.blood_type||'تُحدَّد في المستشفى'}]); if(bt)view.appendChild(bt);
+    var cs=d.contacts||[];
+    if(cs.length){
+      var sec=el('section');sec.appendChild(el('h2',null,'جهات الاتصال'));
+      var ul=el('ul','contacts');
+      cs.forEach(function(c){
+        var li=el('li');
+        if(c.relation)li.appendChild(el('span','rel',c.relation));
+        li.appendChild(el('span',null,c.name));
+        var a=el('a','num',c.phone.replace(/^\+20/,'0'));
+        a.href='tel:'+c.phone;a.dir='ltr';
+        li.appendChild(a);ul.appendChild(li);
+      });
+      sec.appendChild(ul);view.appendChild(sec);
+      var bar=el('div','bar');
+      var call=el('a','call','اتصل بـ'+cs[0].name);call.href='tel:'+cs[0].phone;
+      var amb=el('a','amb','الإسعاف 123');amb.href='tel:123';
+      bar.appendChild(call);bar.appendChild(amb);document.body.appendChild(bar);
+    }
+    var trust=el('p','trust','البيانات كما أدخلها صاحبها بتاريخ '+up.toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'})+' · لا تُغني عن الفحص الطبي');
+    view.appendChild(trust);
+  })
+  .catch(neutral);
+})();
+</script>
 </body>
 </html>
