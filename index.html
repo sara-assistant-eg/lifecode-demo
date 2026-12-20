@@ -119,6 +119,7 @@ main{max-width:none;padding:0}
   }
   function neutral(){
     if(sample)sample.remove();
+    var b=document.querySelector('.bar'); if(b)b.remove();
     view.innerHTML='';
     view.appendChild(el('h1',null,'هذا الرمز غير صالح'));
     view.appendChild(el('p','updated','لا توجد بيانات لهذا الرمز.'));
@@ -135,7 +136,7 @@ main{max-width:none;padding:0}
     var h=el('h1',null,d.name+(age!=null?' · '+age+' سنة':''));
     view.appendChild(el('header')).appendChild(h);
     var up=new Date(d.updated_at);
-    view.appendChild(el('p','updated','آخر تحديث للملف: '+up.toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'})));
+    view.appendChild(el('p','updated','آخر تحديث للملف: '+up.toLocaleDateString('ar-EG-u-nu-latn',{year:'numeric',month:'long',day:'numeric'})));
     var al=(d.allergies||[]).map(function(a){return {k:'big',v:a.substance+(a.severity?' — '+a.severity:'')+(a.reaction?' — '+a.reaction:'')};});
     var s1=section('الحساسية الدوائية',al,'allergy'); if(s1)view.appendChild(s1);
     var thin=(d.medications||[]).filter(function(x){return x.is_anticoagulant;}).map(function(x){return {v:x.brand_name+(x.dose?' '+x.dose:'')};});
@@ -163,7 +164,7 @@ main{max-width:none;padding:0}
       var amb=el('a','amb','الإسعاف 123');amb.href='tel:123';
       bar.appendChild(call);bar.appendChild(amb);document.body.appendChild(bar);
     }
-    var trust=el('p','trust','البيانات كما أدخلها صاحبها بتاريخ '+up.toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'})+' · لا تُغني عن الفحص الطبي');
+    var trust=el('p','trust','البيانات كما أدخلها صاحبها بتاريخ '+up.toLocaleDateString('ar-EG-u-nu-latn',{year:'numeric',month:'long',day:'numeric'})+' · لا تُغني عن الفحص الطبي');
     view.appendChild(trust);
   })
   .catch(neutral);
