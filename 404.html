@@ -131,6 +131,7 @@ main{max-width:none;padding:0}
   .then(function(d){
     if(!d||!d.ok){neutral();return;}
     if(sample)sample.remove();
+    var old=document.querySelector('.bar'); if(old)old.remove();
     view.innerHTML='';
     var age=d.birth_year?(new Date().getFullYear()-d.birth_year):null;
     var h=el('h1',null,d.name+(age!=null?' · '+age+' سنة':''));
