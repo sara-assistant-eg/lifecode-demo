@@ -85416,7 +85416,7 @@ break
 case 7:case 1:return A.K(q,r)
 case 2:return A.J(o.at(-1),r)}})
 return A.L($async$tK,r)},
-M(a){var s,r,q,p=this,o=null,n=p.d,m=n==null?o:"https://sara-assistant-eg.github.io/lifecode-demo/p/"+n,l=A.auN(o,B.Z1),k=t.E,j=A.c([],k)
+M(a){var s,r,q,p=this,o=null,n=p.d,m=n==null?o:"https://lifecode-emergency-3cds.vercel.app/p/"+n,l=A.auN(o,B.Z1),k=t.E,j=A.c([],k)
 if(p.d==null){s=A.avm(o,o,B.lC,o)
 r=p.f
 q=r?o:p.gacZ()
